@@ -1025,12 +1025,23 @@
                     "CombatResourceConfirmButton"
                 ], "box_index": 1}},
         "action": {"type": "Click"},
-        "timeout": 120000,
         "next": [
             "EquipmentOverflowDissociate",
             "IsReplay",
-            "[JumpBack]SwitchToReplay"
+            "[JumpBack]SwitchToReplay",
+            "[JumpBack]CombatResourceDownloading"
         ]
+    },
+    // 仅下载标题仍可见时回跳复查。限制累计命中次数，避免下载卡住后无限等待。
+    "CombatResourceDownloading": {
+        "max_hit": 300,
+        "recognition": {"type": "OCR", "param": {"roi": [
+                    545,
+                    284,
+                    190,
+                    68
+                ], "expected": "资源下载中"}},
+        "post_delay": 500
     },
     "CombatMissingResourceNotice": {
         "recognition": {"type": "OCR", "param": {"roi": [
